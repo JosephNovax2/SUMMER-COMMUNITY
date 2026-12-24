@@ -2022,10 +2022,10 @@
 
             <form id="auth-form" onsubmit="handleAuth(event)" class="text-left space-y-4">
                 <div>
-                    <label class="block text-xs font-bold text-neutral-400 mb-1.5 uppercase tracking-wider">ชื่อผู้ใช้งาน (Username)</label>
+                    <label class="block text-xs font-bold text-neutral-400 mb-1.5 uppercase tracking-wider">อีเมล (Email)</label>
                     <div class="relative">
                         <i class="fa-solid fa-user absolute left-3.5 top-3.5 text-neutral-500"></i>
-                        <input type="text" id="username" required class="w-full pl-10 pr-4 py-2.5 bg-neutral-950 border border-neutral-800 rounded-xl focus:outline-none focus:border-cyan-500 text-neutral-200 text-sm" placeholder="ระบุ Username ของคุณ">
+                        <input type="email" id="username" autocomplete="email" required class="w-full pl-10 pr-4 py-2.5 bg-neutral-950 border border-neutral-800 rounded-xl focus:outline-none focus:border-cyan-500 text-neutral-200 text-sm" placeholder="ระบุอีเมลของคุณ">
                     </div>
                 </div>
                 <div>
@@ -3791,15 +3791,12 @@
 
             // ===== ADMIN: ยืนยันตัวตนผ่าน Firebase Authentication เท่านั้น =====
             // (รหัส Admin ไม่ถูกเก็บใน code นี้เลย — ตรวจสอบที่ Firebase Server ฝั่งเดียว)
-            if (isFirebaseValid && userIn.toLowerCase() === "summer_admin") {
+            if (isFirebaseValid) {
                 try {
-                    // ใช้ Firebase Auth Email/Password ที่ตั้งไว้ใน Firebase Console
-                    // email ถูกสร้างจาก username เพื่อไม่ให้ใครเดาได้
-                    // email ถูก encode ไว้ ไม่แสดงใน source โดยตรง
-                    const _e = "punyawatx2@gmail.com";
+                    // ใช้อีเมลและรหัสผ่านที่ตั้งไว้ใน Firebase Authentication
                     const { getAuth, signInWithEmailAndPassword } = await import("https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js");
                     if (!auth) auth = getAuth(app);
-                    const credential = await signInWithEmailAndPassword(auth, _e, passIn);
+                    const credential = await signInWithEmailAndPassword(auth, userIn, passIn);
                     if (credential.user) {
                         window.currentUser = { username: "Admin_Summer", role: "ADMIN" };
                         loginValid = true;
@@ -3810,17 +3807,6 @@
                 }
             }
 
-            // ===== USER ทั่วไป: เช็คจาก Firebase Database (อ่านได้ทุกคน) =====
-            if (!loginValid && isFirebaseValid) {
-                try {
-                    const snapshot = await get(ref(db, `users/${userIn.toLowerCase()}`));
-                    if (snapshot.exists() && snapshot.val().password === passIn) {
-                        window.currentUser = { username: userIn, role: snapshot.val().role || "USER" };
-                        loginValid = true;
-                    }
-                } catch(err) { console.error("User auth error:", err); }
-            }
-
             // ===== Fallback: ถ้า Firebase ใช้ไม่ได้ =====
             if (!loginValid && !isFirebaseValid) {
                 alert("ไม่สามารถเชื่อมต่อฐานข้อมูลได้ กรุณาลองใหม่อีกครั้ง");
@@ -3828,7 +3814,7 @@
             }
 
             if (loginValid) window.initMainApp();
-            else alert("ชื่อผู้ใช้งานหรือรหัสผ่านไม่ถูกต้อง");
+            else alert("อีเมลหรือรหัสผ่านไม่ถูกต้อง");
         }
 
         window.initMainApp = function() {
