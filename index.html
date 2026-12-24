@@ -1930,7 +1930,7 @@
 /* ป้ายประเภทการ์ดงาน คงสีเดิม */
 .job-type-keep,#job-detail-type-badge{--color-orange-300:oklch(83.7% .128 66.29);--color-orange-400:oklch(75% .183 55.934);--color-orange-500:oklch(70.5% .213 47.604)}
 </style>
-<style>body,#bg-scene,#bg-scene .bg-photo{background:#050302!important}#bg-scene .bg-vignette{display:none}</style>
+<style>body,#bg-scene{background:#050302!important}#bg-scene .bg-photo{background:linear-gradient(rgba(5,3,2,.45),rgba(5,3,2,.45)),url("https://cdn.jsdelivr.net/gh/JosephNovax2/SUMMER-COMMUNITY@main/SUMMERBL.png") center/cover no-repeat #050302!important}#bg-scene .bg-vignette{display:none}</style>
 <style>div:has(>h3.sc-cat){background:#2a1a10!important;border:1px solid #7a4a28!important;border-left:5px solid #ff7a18!important;border-radius:12px}</style>
 </head>
 <body class="text-neutral-200 min-h-screen selection:bg-orange-500 selection:text-neutral-950">
@@ -3796,7 +3796,7 @@
                     // ใช้ Firebase Auth Email/Password ที่ตั้งไว้ใน Firebase Console
                     // email ถูกสร้างจาก username เพื่อไม่ให้ใครเดาได้
                     // email ถูก encode ไว้ ไม่แสดงใน source โดยตรง
-                    const _e = atob("YWRtaW5Ac3VtbWVyY2l0eS5hcHA=");
+                    const _e = "punyawatx2@gmail.com";
                     const { getAuth, signInWithEmailAndPassword } = await import("https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js");
                     if (!auth) auth = getAuth(app);
                     const credential = await signInWithEmailAndPassword(auth, _e, passIn);
